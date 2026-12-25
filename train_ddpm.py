@@ -98,6 +98,11 @@ def main():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             losses.append(loss.item())
+            if step % 300 == 0 and step:
+                model.save_pretrained(os.path.join(OUT, "model"))
+                with open(os.path.join(OUT, "checkpoint_step.txt"), "w") as fh:
+                    fh.write(str(step))
+                print("checkpoint at step %d" % step, flush=True)
             if step % 25 == 0:
                 print("step %d loss %.4f elapsed %.1f min" % (step, loss.item(), (time.time() - t0) / 60), flush=True)
             step += 1
