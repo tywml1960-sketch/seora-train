@@ -55,7 +55,8 @@ def build_clips(n=400):
         if i % 100 == 0:
             print("clip", i, flush=True)
     print("clips ready", clips.shape, flush=True)
-    return torch.from_numpy(clips)
+    # (n, T, C, H, W) -> (n, C, T, H, W) for Conv3d
+    return torch.from_numpy(clips).permute(0, 2, 1, 3, 4).contiguous()
 
 
 class TinyVideoUNet(nn.Module):
