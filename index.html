@@ -4,13 +4,30 @@
 <title>SeoraAI — تدريب على موارد مجانية</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:32px;line-height:1.7}
-h1{font-size:22px;margin:0 0 8px}
+h1{font-size:22px;margin:0 0 4px}
 .muted{color:#8b949e;font-size:14px}
-img{max-width:100%;border-radius:12px;border:1px solid #30363d;margin-top:16px}
-table{border-collapse:collapse;margin-top:16px;font-size:14px}
-td,th{border:1px solid #30363d;padding:6px 10px;text-align:right}
+img{max-width:100%;border-radius:12px;border:1px solid #30363d;margin-top:12px;image-rendering:pixelated}
+table{border-collapse:collapse;margin-top:20px;font-size:14px;width:100%}
+td,th{border:1px solid #30363d;padding:8px 10px;text-align:right}
+th{background:#161b22}
+h2{font-size:17px;margin-top:32px}
 </style>
-<h1>SeoraAI — نماذج بتتدرب على موارد مجانية</h1>
-<p class="muted">كل تشغيل بيتسجل هنا بالأرقام: المنصة، عدد الخطوات، والخسارة قبل وبعد.</p>
-<div id="runs"><p class="muted">التشغيل الأول شغّال دلوقتي على GitHub Actions (CPU). الصور هتظهر هنا أول ما يخلص.</p></div>
-<p class="muted">المستودع: <a href="https://github.com/tywml1960-sketch/seora-train" style="color:#58a6ff">seora-train</a></p>
+<h1>SeoraAI — نماذج اتدربت على موارد مجانية</h1>
+<p class="muted">GitHub Actions، معالج CPU، من غير أي GPU. كل رقم هنا من سجل التشغيل نفسه.</p>
+
+<h2>١. نموذج صور — ٦٤×٦٤</h2>
+<img src="samples.png" alt="16 صورة مولّدة من النموذج">
+<p class="muted">١٦ صورة ولّدها النموذج بعد التدريب. دي مش صور من الداتا، دي اللي النموذج رسمه.</p>
+
+<h2>٢. نموذج فيديو — ٨ إطارات ٣٢×٣٢</h2>
+<img src="clip.gif" alt="مقطع مولّد ٨ إطارات">
+<p class="muted">مقطع واحد ولّده النموذج. ٣٢×٣٢ صغير جدًا عن قصد: ده اللي معالج CPU يقدر يتدرب عليه فعلاً.</p>
+
+<table>
+<tr><th>التشغيل</th><th>المنصة</th><th>الخطوات</th><th>المعاملات</th><th>الخسارة أول ٢٥</th><th>الخسارة آخر ٢٥</th><th>الوقت</th></tr>
+<tr><td>صور ٦٤×٦٤</td><td>GitHub Actions CPU</td><td>1500</td><td>4.44M</td><td>0.3671</td><td>0.0273</td><td>33.5 دقيقة</td></tr>
+<tr><td>فيديو ٨ إطارات ٣٢×٣٢</td><td>GitHub Actions CPU</td><td>900</td><td>0.86M</td><td>0.9206</td><td>0.0515</td><td>4.9 دقيقة</td></tr>
+</table>
+
+<p class="muted">الداتا: مجموعة فراشات من متحف سميثسونيان على Hugging Face، صور ملك عام. الكود:
+<a href="https://github.com/tywml1960-sketch/seora-train" style="color:#58a6ff">seora-train</a></p>
