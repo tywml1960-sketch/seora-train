@@ -1,0 +1,32 @@
+name: train-video-cpu
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "training steps"
+        default: "900"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install
+        run: |
+          python -m pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          python -m pip install -q datasets pillow numpy
+      - name: train
+        env:
+          STEPS: ${{ inputs.steps }}
+          OUT: out_video
+        run: python train_video_ddpm.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-model
+          path: out_video
