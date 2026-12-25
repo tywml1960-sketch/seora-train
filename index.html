@@ -23,6 +23,10 @@ h2{font-size:17px;margin-top:32px}
 <img src="samples-3000.png" alt="16 صورة بعد 3000 خطوة">
 <p class="muted">نفس النموذج بعد ٣٠٠٠ خطوة: تحسّن بسيط في الحدّة، مش نقلة.</p>
 
+<h2>محاولة ١٢٨×١٢٨ — نتيجة سلبية</h2>
+<img src="samples-128px.png" alt="16 صورة 128x128 بعد 800 خطوة">
+<p class="muted">دقة أعلى بخطوات أقل = نسيج مش فراشات. المعالج المجاني مش بيوصل لدقة قابلة للاستخدام في ساعتين.</p>
+
 <h2>٢. نموذج فيديو — ٨ إطارات ٣٢×٣٢</h2>
 <img src="clip.gif" alt="مقطع مولّد ٨ إطارات">
 <p class="muted">مقطع واحد ولّده النموذج. ٣٢×٣٢ صغير جدًا عن قصد: ده اللي معالج CPU يقدر يتدرب عليه فعلاً.</p>
@@ -32,6 +36,7 @@ h2{font-size:17px;margin-top:32px}
 <tr><td>صور ٦٤×٦٤</td><td>GitHub Actions CPU</td><td>1500</td><td>4.44M</td><td>0.3671</td><td>0.0273</td><td>33.5 دقيقة</td></tr>
 <tr><td>فيديو ٨ إطارات ٣٢×٣٢</td><td>GitHub Actions CPU</td><td>900</td><td>0.86M</td><td>0.9206</td><td>0.0515</td><td>4.9 دقيقة</td></tr>
 <tr><td>صور ٦٤×٦٤ — دفعة ٢</td><td>GitHub Actions CPU</td><td>3000</td><td>4.44M</td><td>0.3671</td><td>0.0259</td><td>117.8 دقيقة</td></tr>
+<tr><td>صور ١٢٨×١٢٨ — ٨٠٠ خطوة</td><td>GitHub Actions CPU</td><td>800</td><td>4.44M</td><td>0.3497</td><td>0.0342</td><td>53.4 دقيقة</td></tr>
 </table>
 
 <p class="muted">الداتا: مجموعة فراشات من متحف سميثسونيان على Hugging Face، صور ملك عام. الكود:
