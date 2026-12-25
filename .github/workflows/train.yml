@@ -9,6 +9,9 @@ on:
       bs:
         description: "batch size"
         default: "16"
+      size:
+        description: "image size"
+        default: "64"
 
 jobs:
   train:
@@ -27,6 +30,7 @@ jobs:
         env:
           STEPS: ${{ inputs.steps }}
           BS: ${{ inputs.bs }}
+          SIZE: ${{ inputs.size }}
           OUT: out
         run: python train_ddpm.py
       - uses: actions/upload-artifact@v4
